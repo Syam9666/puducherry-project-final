@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Cancer Image</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Upload Cancer Scan Image</h2>
+
+    <!-- Show Selected Model -->
+    <h3 id="selectedModelText" style="color:#00f2ff;"></h3>
+
+    <input type="file" id="imageUpload" accept="image/*">
+
+    <img id="preview" 
+         style="width:100%; margin-top:15px; display:none; border-radius:15px;">
+
+    <button onclick="verifyImage()" style="margin-top:15px;">
+        Verify Image
+    </button>
+
+   <p id="result" style="margin-top:15px; font-weight:bold;"></p>
+
+
+
+    <div class="button-group">
+        <button onclick="goBackPrediction()">Back</button>
+    </div>
+</div>
+
+
+<!-- Required AI Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+<script src="script.js"></script>
+
+<script>
+    // Display selected model name
+    const selected = localStorage.getItem("selectedModel");
+
+    if(selected){
+        document.getElementById("selectedModelText").innerText =
+            selected === "lung" ? "Lung Cancer Detection" : "Skin Cancer Detection";
+    }
+</script>
+
+</body>
+</html>

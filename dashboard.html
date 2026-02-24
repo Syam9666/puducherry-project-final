@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - Patient Details</title>
+
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Enter Patient Details</h2>
+
+    <input type="text" id="name" placeholder="Patient Name" required>
+    <input type="number" id="age" placeholder="Age" required>
+
+    <!-- Gender Selection -->
+   <div class="gender-options">
+    <div class="gender-box" onclick="selectGender(this)">Male</div>
+    <div class="gender-box" onclick="selectGender(this)">Female</div>
+    <div class="gender-box" onclick="selectGender(this)">Other</div>
+</div>
+
+<input type="hidden" id="genderInput">
+
+<script src="script.js"></script>
+
+    <input type="text" id="address" placeholder="Address" required>
+    <input type="text" id="phone" placeholder="10-digit Phone Number" required>
+
+    <div class="button-group">
+        <button type="button" onclick="saveData()">Save</button>
+        <button type="button" onclick="goNext()">Next</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

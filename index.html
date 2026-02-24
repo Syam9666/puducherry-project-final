@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Cancer Detection Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(-45deg,#0f2027,#203a43,#2c5364,#1c1c1c);
+    background-size:400% 400%;
+    animation: gradientBG 12s ease infinite;
+    overflow:hidden;
+}
+
+@keyframes gradientBG {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.login-box{
+    width:380px;
+    padding:40px;
+    backdrop-filter: blur(20px);
+    background: rgba(255,255,255,0.08);
+    border-radius:20px;
+    box-shadow:0 0 40px rgba(0,0,0,0.4);
+    text-align:center;
+    color:white;
+}
+
+.login-box h2{
+    margin-bottom:10px;
+    font-weight:600;
+}
+
+.login-box p{
+    font-size:14px;
+    margin-bottom:30px;
+    opacity:0.8;
+}
+
+.input-group{
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:12px 15px;
+    border:none;
+    border-radius:10px;
+    outline:none;
+    background:rgba(255,255,255,0.15);
+    color:white;
+    transition:0.3s;
+}
+
+input:focus{
+    background:rgba(255,255,255,0.25);
+    box-shadow:0 0 10px #00f2ff;
+}
+
+input::placeholder{
+    color:#ddd;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(45deg,#00f2ff,#4facfe);
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+button:hover{
+    box-shadow:0 0 20px #00f2ff, 0 0 40px #4facfe;
+    transform:scale(1.05);
+}
+
+.footer-text{
+    margin-top:20px;
+    font-size:12px;
+    opacity:0.7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+    <h2>AI Cancer Detection</h2>
+    <p>Secure Login Portal</p>
+
+    <form id="loginForm">
+
+        <div class="input-group">
+            <input type="email" id="email" placeholder="Enter Email" required>
+        </div>
+
+        <div class="input-group">
+            <input type="password" id="password" placeholder="Enter Password" required>
+        </div>
+
+        <button type="submit">
+            Login
+        </button>
+
+    </form>
+
+    <div class="footer-text">
+        © 2026 AI Medical Systems
+    </div>
+</div>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+  import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "PASTE_YOUR_KEY",
+    authDomain: "PASTE_YOUR_DOMAIN",
+    projectId: "PASTE_YOUR_PROJECT_ID",
+    storageBucket: "PASTE_YOUR_BUCKET",
+    messagingSenderId: "PASTE_YOUR_ID",
+    appId: "PASTE_YOUR_APP_ID"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  async function savePatient() {
+    await addDoc(collection(db, "patients"), {
+      name: document.getElementById("name").value,
+      age: document.getElementById("age").value,
+      symptoms: document.getElementById("symptoms").value,
+      result: document.getElementById("result").innerText,
+      time: new Date()
+    });
+
+    alert("Patient Data Saved Successfully!");
+  }
+
+  window.savePatient = savePatient;
+</script>
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Cancer Prediction</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Cancer Prediction System</h2>
+
+        <label><b>Select Cancer Type:</b></label><br><br>
+
+        <select id="modelType">
+            <option value="skin">Skin Cancer</option>
+            <option value="lung">Lung Cancer</option>
+        </select>
+
+        <br><br>
+
+        <input type="file" id="imageUpload" accept="image/*"><br><br>
+
+        <img id="preview" style="display:none; max-width:300px;"><br><br>
+
+        <button onclick="verifyImage()">Verify Image</button>
+
+        <br><br>
+
+        <div id="result" style="font-size:18px; font-weight:bold;"></div>
+        <div id="confidence"></div>
+
+        <br><br>
+
+        <button onclick="goBack()">Back</button>
+
+     
+
+    </div>
+
+
+    <!-- TensorFlow -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script
+        src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
